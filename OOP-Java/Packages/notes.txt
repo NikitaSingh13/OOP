@@ -1,0 +1,35 @@
+1. Package: A package arranages  number of classes, interfaces and subclasses into a particular group.package is nothing but a folder in windows.
+
+2 Types:  i) predefined  - package which are already created by java developer, are called predefined package.  
+                java.util- auto imported.all Data structues implementation
+                java.lang - it contains classes and interfaces that are essential for Java programming, such as basic data types, mathematical functions, threads, exceptions, and system operations.
+                java.io- all i/p and o/p operations for file handling
+                java.applet|
+                java.awt   |-- these 3 are used for java web dev
+                java.net   |
+                java.sql - java provides sql as well so when we connect sql to java this package is used
+
+          ii) user-defined
+                any package you can create
+
+                syntax: package package-name;
+
+                ->Rules to create user defined package:
+                a) package statement must be first line of the program 
+                b) the way of compilation of the classes conatuning user defined package are diff\
+                    syntax: go to that folder path where that package file is and then write the compilation syntax there
+                        javac -d . classname.java
+                        java PackageName.className
+
+
+-------------------------------------------------------------------------------------------------------------------------------------
+ACCESSIBILITY TABLE: 
+
+| **Access Modifier**       | **Same Class** | **Same Package (Subclass / Non-Subclass)** | **Different Package (Subclass)** | **Different Package (Non-Subclass)** |
+| ------------------------- | -------------- | ------------------------------------------ | -------------------------------- | ------------------------------------ |
+| **private**               | ✅              | ❌                                          | ❌                                | ❌                                    |
+| **default (no modifier)** | ✅              | ✅                                          | ❌                                | ❌                                    |
+| **protected**             | ✅              | ✅                                          | ✅                                | ❌                                    |
+| **public**                | ✅              | ✅                                          | ✅                                | ✅                                    |
+
+------------------------------------------------------------------------------------------------------------------------------------------------

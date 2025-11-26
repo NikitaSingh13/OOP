@@ -1,0 +1,95 @@
+
+# thread -> A thread is the smallest unit of execution within a process. it is a pre defined class in java.lang package.. these are known for their independent execution.
+
+# every java program has a thread called main() thread present in the p.s.v.m() which is executed by the JVM.
+
+1. multitasking->Multitasking means executing multiple tasks (programs or processes) at the same time (apparently).
+                It allows the CPU to switch between tasks quickly, giving the illusion that all tasks are running simultaneously.
+
+2. Type of multitasking -> 
+                i) process based multitasking (multiprocessing) ->It means using two or more CPUs (or cores) to execute multiple processes at the same time. Each process runs independently with its own memory space.
+                ii) Thread based multitasking (multiThreading) -> It means dividing a single process into multiple threads that run concurrently (not always truly in parallel, depends on CPU and language GIL). Each Thread is independent of other thread. All threads share the same memory space of their parent process.
+                                                                cpu doesn't sit idle and max use of cpu utilization is done.
+
+Q. how to create Thread in java?
+-> 1. By extending Thread class
+`  2. By implementing runnable interface (best method)
+
+diff btw the two methods: we can't extend any other class in the 1st method if we want to but we can do that in the 2nd method because we can implement multiple interfaces
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+/*
+ * Thread Life Cycle:- 
+ * as we know a thread is well known fo independent execution. during the life cycle a thread can move to diff state:-
+ *  STATE: - 
+ *      New state(Born)
+ *      Runnable state(ready)
+ *      Running state(execution)
+ *      waiting state(blocked)
+ *      dead state (exit)   
+ * 
+ * 
+ *      
+
+Born ----t.start()----> Ready ----ThreadScheduler----> Running ----t.stop()----> Dead
+              ^                                          |
+              |                                          |
+              |                                          |
+         t.resume()                                 t.suspend()
+         (t.resume() is called                      t.join()
+          when suspend was                          t.sleep()
+          called )                                  t.wait()       
+
+         (Blocked state)             
+                                        
+ * 
+ */
+-----------------------------------------------------------------------------------------------------
+
+## sleep() method-> it is a static method of thread class which throws checked exception i.e. interrupted exception
+                imp->[the main purpose of sleep method is to put a thread into temporary waiting state.]
+                synrx -> Thread.sleep(1000) || Thread t = new Thread();
+                                            ||    t.sleep(1000);
+
+
+------------------------------------------------------------------------------------------------------------------
+
+## Join() method -> The main purpose of join method is to put the thread into temporary waiting state,
+                if we wam't to execute or complete any particular thread among all the threads available in the thread pool.
+                join method also throw a checked exception interrupted Exception.
+
+                Ex: A t1 = new A();
+                    A t2 = new A();
+                    A t3= new A();
+
+                    t2.join() // when this method is called so whever t2 will be executed it will be executed fully and all other thread will go in waiting state till the completion of t2 thread.
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+Suspend() -> The main purpose os suspend method is to put the thread from running state to waiting state.
+
+           Ex: A t1 = new A()
+               A t2 = new A()
+               A t3 = new A()
+
+               t1.start()
+               t2.start()
+               t3.start()
+
+               t2.suspend();
+        
+        now as we have called t2.suspend . only t1 and t3 will be executed and t2 will be susoended until resumed.
+
+Resume() -> Resume method is used to resume a suspended thread waiting state to runnable state.
+
+            t2.resume();
+
+        now the t2 thread will start executing.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+yield() Method -> yield is a method of thread class that allows us to run another thread which has same priority by pausing its current thread.
+
+                

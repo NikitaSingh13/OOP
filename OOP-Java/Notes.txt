@@ -1,0 +1,127 @@
+==============================
+🧩 JAVA BASIC CONCEPTS CHEAT SHEET
+==============================
+
+1️⃣ JAVA FEATURES
+-----------------
+- Simple, Object-Oriented, Platform Independent, Secure, Robust, Multithreaded, Portable, Distributed
+
+2️⃣ JVM, JRE, JDK
+-----------------
+- JVM: Executes bytecode
+- JRE: JVM + Libraries (Run Java apps)
+- JDK: JRE + Compiler + Tools (Develop Java apps)
+
+3️⃣ GARBAGE COLLECTION
+----------------------
+- Automatic memory management by JVM
+- Reclaims memory from unused objects
+- Call manually: System.gc();
+- finalize() called before destruction (deprecated)
+
+4️⃣ JAVA MEMORY AREAS
+----------------------
+Heap – objects
+Stack – local vars, method calls
+Method Area – class data, static vars
+PC Register – current instruction
+Native Method Stack – native methods
+
+5️⃣ BUFFER IN JAVA I/O
+-----------------------
+- Temporary memory for efficient I/O
+- Classes: BufferedReader, BufferedWriter, BufferedInputStream, BufferedOutputStream
+
+6️⃣ WRAPPER CLASSES
+--------------------
+byte→Byte | short→Short | int→Integer | long→Long | float→Float | double→Double | char→Character | boolean→Boolean
+- Autoboxing: primitive → object
+- Unboxing: object → primitive
+
+7️⃣ IMMUTABLE OBJECTS
+----------------------
+- Once created, cannot change (e.g., String)
+- Use StringBuilder/StringBuffer for mutable strings
+
+8️⃣ STRING vs STRINGBUFFER vs STRINGBUILDER
+--------------------------------------------
+String: Immutable, Thread-safe, Slow
+StringBuffer: Mutable, Thread-safe, Moderate
+StringBuilder: Mutable, Not thread-safe, Fast
+
+9️⃣ EXCEPTION HANDLING
+-----------------------
+Keywords: try, catch, finally, throw, throws
+Error = serious issue | Exception = recoverable issue
+
+Example:
+try {
+   int a = 10/0;
+} catch(ArithmeticException e) {
+   System.out.println("Cannot divide by zero");
+} finally {
+   System.out.println("Always executed");
+}
+
+🔟 THREADS & MULTITHREADING
+----------------------------
+- Thread: smallest unit of execution
+- Multithreading: multiple threads run simultaneously
+
+Create Thread:
+1) extends Thread
+2) implements Runnable
+
+Methods: start(), run(), sleep(), join(), yield(), suspend(), resume(), stop()
+
+11️⃣ ACCESS MODIFIERS
+----------------------
+private - within class only
+default - within package
+protected - within package + subclass
+public - everywhere
+
+12️⃣ STATIC KEYWORD
+--------------------
+Belongs to class, not object.
+Used with variables, methods, blocks, nested classes.
+
+13️⃣ FINAL, FINALLY, FINALIZE
+------------------------------
+final - restricts changes/inheritance
+finally - always executes
+finalize() - before GC (deprecated)
+
+14️⃣ THIS & SUPER
+------------------
+this - current object
+super - parent class object/constructor
+
+15️⃣ TYPE CASTING
+------------------
+Widening (auto): int → double
+Narrowing (manual): double → int
+
+16️⃣ PACKAGES
+--------------
+Collection of classes & interfaces.
+package mypack;
+import java.util.*;
+
+17️⃣ INTERFACES & ABSTRACT CLASSES
+-----------------------------------
+Interface: No body (except default/static), multiple inheritance
+Abstract class: Can have body + abstract methods, single inheritance
+
+18️⃣ OOP PRINCIPLES
+--------------------
+Encapsulation, Inheritance, Polymorphism, Abstraction
+
+19️⃣ BUFFER vs STREAM
+----------------------
+Stream: continuous data flow
+Buffer: temporary storage to improve I/O
+
+20️⃣ IMPORTANT KEYWORDS
+------------------------
+static, final, this, super, abstract, synchronized, volatile, transient, native, assert

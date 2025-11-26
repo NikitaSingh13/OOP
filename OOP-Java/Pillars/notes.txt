@@ -1,0 +1,42 @@
+
+
+syntax to run on terminal ->
+1. javac demo.java
+2. java demo
+
+
+
+## POLYMORPHISM -> greek word whose meaning is 'same object having diff behaviour'
+types-  1) Compile-time POLYMORPHISM/ static POLYMORPHISM/ early binding/ overloading 
+        2) Run-time POLYMORPHISM/ dynamic POLYMORPHISM/ late-binding/ overriding
+
+1) Method Overloading -> whenever a clas contain more than one method with same name and 
+                        diff types of parameters called method overloading.
+
+*Run-time POLYMORPHISM -> a POLYMORPHISM that exists at the time of execution of program is called runtime POLYMORPHISM
+2) Method overriding -> whenever we writing method in super and sub class in such a way that method name and parameter must be same is called method overriding. 
+
+
+##ENCAPSULATION -> it is a mechanims through which we can wrap the data members and member methods of class in a single unit called ENCAPSULATION
+
+Nodet:- 1) Declare the class variable as private
+        2) declare the class method as public
+
+
+
+DIFF BTW ENCAPSULATION, ABSTRACTION AND INTERFACE : 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+| Feature                   | **Encapsulation**                                                                              | **Abstraction**                                                             | **Interface**                                                                   |
+| ------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Meaning**               | Binding data (variables) and methods into a single unit (class) and restricting direct access. | Hiding internal implementation details and showing only essential features. | A contract that specifies *what* methods a class must implement, but not *how*. |
+| **Purpose**               | To protect data and control access to it.                                                      | To reduce complexity by hiding unnecessary details.                         | To achieve 100% abstraction and define common behavior across classes.          |
+| **Access Modifiers Used** | `private`, `public`                                                                            | `abstract`, `public`                                                        | `public abstract` (by default)                                                  |
+| **Implementation**        | Using getters and setters for private variables.                                               | Using abstract classes and methods.                                         | Using the `interface` keyword.                                                  |
+| **Example Use Case**      | Secure data access (e.g., bank account balance).                                               | Template for similar classes with some shared logic.                        | Common behavior across unrelated classes (e.g., `Flyable`, `Drivable`).         |
+| **Object Creation**       | Object can be created normally.                                                                | Cannot create object of abstract class directly.                            | Cannot create object; classes must `implement` it.                              |
+| **Keyword**               | `private`, `this`                                                                              | `abstract`                                                                  | `interface`, `implements`                                                       |
+| **Abstraction Level**     | 0% abstraction                                                                                   Advantages: 1. security, 2. enhancement(u can change                        | 100% abstraction
+                                                                                                                                         the lang of the implementatiion& user won't see it )
+                                                                                                                                                                                                                                                                                                                                        |
+                                                                                                                             | 0–100% abstraction
+                                                                                                                             | can have constructors,can have refernce to the objecyt, can't have objects  | do not have constructors, objects etc etc

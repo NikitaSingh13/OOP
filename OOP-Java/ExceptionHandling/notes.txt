@@ -1,0 +1,193 @@
+1. Exception -> unexpected/unwanted/abnormal situation that occur at runtime.
+2. Exception-handling -> alternate source through which we can handle the Exception.
+3. Example -> fileNotFoundException
+              AirthmeticException
+
+4. Techniques to handle Exception
+    predefined exception : i)try   ii)catch   
+    user defined : iii)throw   iv)throws
+    Executes everytime  :  v)finally
+
+5 we do exception handling so that the normal flow of our program is not disturbed
+
+6. EXCEPTION HIERARCHY : throwable class is the super or root class of java exception hierarchy which contains two sub classes that is
+                        i) exception ii)error
+
+7. Exception(super-class) : (sub-classes) 
+                            RuntimeException
+                            IOException
+                            SQLException
+                            InterruptedException
+                            ClassNotFoundException
+
+8. Error(super-class) : the error here we are tallking about is runtime errpor present in throable class noit the compiletime error like syntax error
+                        (sub-classes) 
+                        StackOverFlowError
+                        OutOfMemoryError
+                        IOError
+                        LinkageError
+-----------------------------------------------------------------------------------------------------
+
+DIFF BTW EXCEPTION AND ERROR
+->both are in the superclass Named throwable
+
+| **Basis**           | **Exception**                                                 | **Error**                                                           |
+| ------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **Type of Problem** | Problems that occur due to **logical issues or wrong code**.  | Problems that occur due to **system-level issues or JVM failures**. |
+| **Recoverable?**    | Yes, can be **caught and handled** using try-catch.           | No, **cannot be recovered** by the program.                         |
+| **Package**         | `java.lang.Exception`                                         | `java.lang.Error`                                                   |
+| **Examples**        | `NullPointerException`, `IOException`, `ArithmeticException`. | `OutOfMemoryError`, `StackOverflowError`, `VirtualMachineError`.    |
+| **Cause**           | Developer’s mistakes or invalid user input.                   | Hardware or JVM-related failures.                                   |
+| **Handling**        | Should be handled using **try-catch** or **throws**.          | Generally **not handled**, as it’s fatal.                           |
+| **Subtypes**        | Checked and Unchecked Exceptions.                             | Mostly unchecked (runtime) only.                                    |
+| **Recoverability**  | Program can continue after handling.                          | Program usually terminates abnormally.                              |
+
+
+
+============================================================================================
+
+*
+ * 1) final : variable(constant, always initialized and fixed)
+ *          Method (can't override)
+ *          class (can't be inherited)
+ * 
+ *| Feature / Aspect           | **final**                                                             | **finally**                                       | **finalize()**                                                        |
+| -------------------------- | --------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------- |
+| **Type**                   | Keyword                                                               | Keyword / Block                                   | Method                                                                |
+| **Belongs to**             | Variables, Methods, Classes                                           | Exception Handling                                | Object Class (java.lang.Object)                                       |
+| **Purpose**                | To make something constant or unchangeable                            | To execute cleanup code after try-catch           | To perform cleanup before object is destroyed by Garbage Collector    |
+| **Usage / Syntax**         | `final int x = 10;` <br>`final void display()` <br>`final class A {}` | `java try { ... } finally { ... } `               | `java protected void finalize() { ... } `                             |
+| **Applied To**             | Variable, Method, Class                                               | Used with try-catch block                         | Any class (overridden method)                                         |
+| **When Executed**          | During compilation and runtime (constant enforcement)                 | Always after try/catch execution                  | Just before object is garbage collected                               |
+| **Who Calls It**           | You (programmer)                                                      | JVM (after try-catch)                             | JVM’s Garbage Collector                                               |
+| **Guarantee of Execution** | N/A                                                                   | Almost always (except if JVM shuts down abruptly) | Not guaranteed (depends on GC)                                        |
+| **Effect**                 | Prevents modification / inheritance / overriding                      | Ensures cleanup (close file, DB, etc.)            | Used for resource release (deprecated since Java 9)                   |
+| **Example**                | `java final int a = 10;`                                              | `java finally { System.out.println("done"); }`    | `java protected void finalize() { System.out.println("GC called"); }` |
+
+ */
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+9. Types of Exceptions:
+
+Exceptions are divided into:
+i) Checked Exceptions: Must be handled (using try-catch or throws)
+ii) Unchecked Exceptions: Occur at runtime (don’t need to be declared or handled)
+
+📘 Common Subclasses of Exception
+a) RuntimeException
+        Type: Unchecked Exception
+        Meaning: Happens during execution due to programming mistakes.
+
+        Examples:
+        NullPointerException
+        ArrayIndexOutOfBoundsException
+        ArithmeticException
+        NumberFormatException
+        Cause: Faulty logic in code (like dividing by zero).
+         
+        Example Code:
+        int a = 10 / 0;  // ArithmeticException
+
+b) IOException
+
+Type: Checked Exception
+
+Meaning: Related to Input/Output operations failure.
+
+Examples:
+
+FileNotFoundException
+
+EOFException
+
+Cause: File not found, stream closed, etc.
+
+Example Code:
+
+FileReader fr = new FileReader("abc.txt");  // File not found → IOException
+
+c) SQLException
+
+Type: Checked Exception
+
+Meaning: Thrown when a database access error occurs.
+
+Cause: Invalid SQL query, connection issues, etc.
+
+Example Code:
+
+Connection con = DriverManager.getConnection("wrongURL"); // SQLException
+
+d) InterruptedException
+
+Type: Checked Exception
+
+Meaning: Occurs when one thread is interrupted while it’s waiting/sleeping.
+
+Example Code:
+
+Thread.sleep(1000);
+// If another thread interrupts this → InterruptedException
+
+e) ClassNotFoundException
+
+Type: Checked Exception
+
+Meaning: When Class.forName() can’t find the specified class.
+
+Example Code:
+
+Class.forName("com.abc.MyClass"); // If not found → ClassNotFoundException
+
+----------------------------------------------------------------------------------------
+
+2. Error (superclass)
+
+Definition:
+Error is also a subclass of Throwable, but these indicate serious problems that an application should not attempt to catch.
+
+They occur mostly due to system-level or JVM issues, not programming mistakes.
+
+📘 Common Subclasses of Error
+a) StackOverflowError
+
+Meaning: Stack memory exhausted (too many recursive calls)
+
+Example Code:
+
+void recurse() {
+    recurse(); // infinite recursion
+}
+recurse(); // StackOverflowError
+
+b) OutOfMemoryError
+
+Meaning: JVM runs out of heap memory.
+
+Example Code:
+
+List<int[]> list = new ArrayList<>();
+while (true) {
+    list.add(new int[9999999]); // OutOfMemoryError
+}
+
+c) IOError
+
+Meaning: A system-level I/O failure (not typical file issues like IOException).
+
+Example: Hardware failure, disk error.
+
+d) LinkageError
+
+Meaning: Problems loading or linking classes at runtime.
+
+Examples:
+
+NoClassDefFoundError
+
+UnsatisfiedLinkError
+
+Cause: Version mismatch between compiled and runtime classes.
